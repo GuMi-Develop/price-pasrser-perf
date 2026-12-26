@@ -5,6 +5,7 @@ Spring Boot 3, Java 17+, H2, Jsoup, WebClient.
 ## Запуск
 1. Открыть `pom.xml` в IntelliJ IDEA / GigaIDE как проект и дождаться загрузки зависимостей.
 2. Запустить `PriceParserApplication` (из консоли: `mvn spring-boot:run`).
+3. Запустить в терминале docker: `docker compose up -d`
 
 Настройка не нужна. Порт 8080.
 
