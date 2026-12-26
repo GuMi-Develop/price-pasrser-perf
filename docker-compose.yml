@@ -1,0 +1,17 @@
+# Linux: все сервисы в сети хоста, чтобы видеть приложение на localhost:8080
+services:
+  prometheus:
+    image: mirror.gcr.io/prom/prometheus:v2.55.1
+    network_mode: host
+    volumes: ["./monitoring/prometheus.yml:/etc/prometheus/prometheus.yml:ro"]
+  grafana:
+    image: mirror.gcr.io/grafana/grafana:11.3.0
+    network_mode: host
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+    volumes:
+      - ./monitoring/grafana:/etc/grafana/provisioning:ro
+  jaeger:
+    image: mirror.gcr.io/jaegertracing/all-in-one:1.62.0
+    network_mode: host

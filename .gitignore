@@ -1,0 +1,9 @@
+target/
+data/
+.idea/
+*.iml
+.gigaide/
+result.jtl
+jmeter-report/
+gc.log
+*.hprof
